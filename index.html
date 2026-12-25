@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ماء ازويرات | توصيل المياه</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
+body{background:#f0f7ff;color:#1a2a3a}
+header{background:#0077b6;color:#fff;padding:18px 15px;text-align:center;position:sticky;top:0;z-index:10}
+header h1{font-size:26px}
+header p{font-size:14px;opacity:.9;margin-top:4px}
+.hero{background:linear-gradient(135deg,#0077b6,#00b4d8);color:#fff;text-align:center;padding:35px 15px}
+.hero h2{font-size:28px;margin-bottom:10px}
+.hero p{font-size:16px;line-height:1.7}
+.hero a{display:inline-block;background:#fff;color:#0077b6;padding:12px 25px;border-radius:30px;text-decoration:none;font-weight:bold;margin-top:15px}
+.container{max-width:900px;margin:auto;padding:20px 15px}
+h3{margin:20px 0 12px;color:#0077b6;font-size:22px}
+.products{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#fff;border-radius:15px;padding:15px;text-align:center;box-shadow:0 3px 12px rgba(0,0,0,.08)}
+.card .emoji{font-size:38px}
+.card h4{margin:8px 0 5px}
+.card p{color:#666;font-size:14px}
+.price{color:#0077b6;font-weight:bold;font-size:18px;margin:8px 0}
+.card button{background:#0077b6;color:#fff;border:none;padding:10px 18px;border-radius:20px;cursor:pointer;width:100%;font-size:15px}
+form{background:#fff;padding:20px;border-radius:15px;box-shadow:0 3px 12px rgba(0,0,0,.08)}
+label{display:block;margin:12px 0 5px;font-weight:bold}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;font-size:16px}
+.btn-order{background:#25D366;color:#fff;border:none;padding:15px;width:100%;border-radius:12px;font-size:18px;font-weight:bold;cursor:pointer;margin-top:15px}
+.info{background:#fff;padding:18px;border-radius:15px;margin-top:20px;line-height:2}
+footer{text-align:center;padding:20px;color:#777;font-size:14px}
+footer a{color:#0077b6;text-decoration:none}
+@media(max-width:600px){.products{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+<h1>💧 ماء ازويرات</h1>
+<p>توصيل سريع للمياه في مدينة ازويرات</p>
+</header>
+
+<div class="hero">
+<h2>اطلب الماء الآن، ويصلك إلى باب منزلك</h2>
+<p>مياه نقية - توصيل سريع - أسعار مناسبة<br>نعمل يوميًا من 8 صباحًا حتى 10 مساءً</p>
+<a href="#order">اطلب الآن 📦</a>
+</div>
+
+<div class="container">
+<h3>منتجاتنا</h3>
+<div class="products">
+<div class="card">
+<div class="emoji">💧</div>
+<h4>قارورة 20 لتر</h4>
+<p>مياه معدنية نقية</p>
+<div class="price">500 أوقية</div>
+<button onclick="selectProduct('قارورة 20 لتر')">اطلب هذا</button>
+</div>
+<div class="card">
+<div class="emoji">🚰</div>
+<h4>خزان 500 لتر</h4>
+<p>للمنازل والمحلات</p>
+<div class="price">5000 أوقية</div>
+<button onclick="selectProduct('خزان 500 لتر')">اطلب هذا</button>
+</div>
+<div class="card">
+<div class="emoji">🚚</div>
+<h4>صهريج 2000 لتر</h4>
+<p>توصيل بالصهريج</p>
+<div class="price">15000 أوقية</div>
+<button onclick="selectProduct('صهريج 2000 لتر')">اطلب هذا</button>
+</div>
+<div class="card">
+<div class="emoji">🥤</div>
+<h4>كرتون مياه صغير</h4>
+<p>24 قارورة × 500 مل</p>
+<div class="price">3000 أوقية</div>
+<button onclick="selectProduct('كرتون مياه صغير')">اطلب هذا</button>
+</div>
+</div>
+
+<h3 id="order">نموذج الطلب</h3>
+<form onsubmit="sendOrder(event)">
+<label>الاسم الكامل</label>
+<input type="text" id="name" placeholder="مثال: أحمد ولد محمد" required>
+<label>رقم الهاتف</label>
+<input type="tel" id="phone" placeholder="مثال: 36 23 25 25" required>
+<label>الحي</label>
+<select id="area">
+<option>حي الحيط</option>
+<option>حي الزويرات</option>
+<option>حي العمال</option>
+<option>حي 600</option>
+<option>حي 300</option>
+<option>حي آخر</option>
+</select>
+<label>المنتج المطلوب</label>
+<select id="product">
+<option>قارورة 20 لتر</option>
+<option>خزان 500 لتر</option>
+<option>صهريج 2000 لتر</option>
+<option>كرتون مياه صغير</option>
+</select>
+<label>الكمية</label>
+<input type="number" id="qty" value="1" min="1">
+<label>العنوان بالتفصيل</label>
+<textarea id="address" rows="2" placeholder="اكتب رقم المنزل والشارع..."></textarea>
+<button type="submit" class="btn-order">إرسال الطلب عبر واتساب ✅</button>
+</form>
+
+<div class="info">
+<b>📞 تواصل معنا:</b><br>
+الهاتف / واتساب: 36 23 25 25<br>
+العنوان: ازويرات - موريتانيا<br>
+<a href="admin.html">دخول لوحة الإدارة 🔐</a>
+</div>
+</div>
+
+<footer>© 2026 ماء ازويرات - جميع الحقوق محفوظة</footer>
+
+<script>
+function selectProduct(p){
+document.getElementById('product').value=p;
+document.getElementById('order').scrollIntoView({behavior:'smooth'});
+}
+function sendOrder(e){
+e.preventDefault();
+let name=document.getElementById('name').value;
+let phone=document.getElementById('phone').value;
+let area=document.getElementById('area').value;
+let product=document.getElementById('product').value;
+let qty=document.getElementById('qty').value;
+let address=document.getElementById('address').value;
+let msg=`طلب جديد من موقع ماء ازويرات:%0A%0Aالاسم: ${name}%0Aالهاتف: ${phone}%0Aالحي: ${area}%0Aالمنتج: ${product}%0Aالكمية: ${qty}%0Aالعنوان: ${address}`;
+let whatsappNumber="22236232525";
+window.open(`https://wa.me/${whatsappNumber}?text=${msg}`,'_blank');
+}
+</script>
+</body>
+</html>
