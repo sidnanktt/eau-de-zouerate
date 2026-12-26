@@ -3,101 +3,47 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>لوحة إدارة - ماء ازويرات</title>
+<title>إدارة - ماء ازويرات</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
-body{background:#f0f7ff;padding:15px}
-header{background:#0077b6;color:#fff;padding:18px;text-align:center;border-radius:12px}
-.container{max-width:900px;margin:20px auto}
-.login,.box{background:#fff;padding:20px;border-radius:15px;box-shadow:0 3px 12px rgba(0,0,0,.08);margin-bottom:15px}
-h3{color:#0077b6;margin-bottom:12px}
-input,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;font-size:16px;margin-bottom:10px}
-button{background:#0077b6;color:#fff;border:none;padding:12px 18px;border-radius:10px;cursor:pointer;font-size:16px}
-button.green{background:#25D366}
-button.red{background:#e63946}
-.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:15px}
-.stat{background:#fff;padding:15px;border-radius:12px;text-align:center;box-shadow:0 3px 10px rgba(0,0,0,.06)}
-.stat b{font-size:24px;color:#0077b6;display:block}
-.order{background:#fff;padding:15px;border-radius:12px;margin-bottom:10px;border-right:5px solid #0077b6}
-.order p{line-height:1.9}
-.order .actions{margin-top:10px;display:flex;gap:8px}
-@media(max-width:600px){.stats{grid-template-columns:1fr}}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Tahoma,sans-serif}
+body{background:#eef4f8;padding:16px}.container{max-width:800px;margin:auto}
+h1{color:#0b3d5e;text-align:center;margin-bottom:16px}
+.card{background:#fff;padding:18px;border-radius:14px;margin-bottom:14px;box-shadow:0 4px 12px rgba(0,0,0,.07)}
+button{background:#0b3d5e;color:#fff;border:none;padding:12px 18px;border-radius:10px;cursor:pointer}
+.order{border:1px solid #eee;border-radius:12px;padding:12px;margin-top:10px;line-height:1.9}
 </style>
 </head>
 <body>
-<header><h1>💧 لوحة إدارة ماء ازويرات</h1><p>إدارة الطلبات والزبائن</p></header>
 <div class="container">
-
-<div class="login" id="loginBox">
-<h3>دخول المدير</h3>
-<p style="margin-bottom:10px;color:#666">أدخل كلمة السر للدخول</p>
-<input type="password" id="pass" placeholder="اكتب كلمة السر">
-<button onclick="login()">دخول</button>
+<h1>🔐 إدارة ماء ازويرات</h1>
+<div class="card">
+<p><b>الأحياء:</b> الحي الإداري - الحيط - بكّر - زانكله - ديميز - النيمروات - 600 - كوريا</p>
+<p><b>السعر:</b> 200 أوقية للطن</p>
 </div>
-
-<div id="dashboard" style="display:none">
-<div class="stats">
-<div class="stat"><b id="totalOrders">0</b><span>إجمالي الطلبات</span></div>
-<div class="stat"><b id="todayOrders">0</b><span>طلبات اليوم</span></div>
-<div class="stat"><b id="totalMoney">0</b><span>أوقية (تقديري)</span></div>
+<div class="card">
+<h3>📦 الطلبات من الشيت القديم <span id="count"></span></h3><br>
+<button onclick="loadOrders()">🔄 تحديث الطلبات</button>
+<div id="orders">جاري التحميل...</div>
 </div>
-
-<div class="box">
-<h3>➕ إضافة طلب يدوي</h3>
-<input type="text" id="cName" placeholder="اسم الزبون">
-<input type="text" id="cPhone" placeholder="هاتف الزبون - مثال: 36232525">
-<select id="cProduct">
-<option>قارورة 20 لتر - 500</option>
-<option>خزان 500 لتر - 5000</option>
-<option>صهريج 2000 لتر - 15000</option>
-<option>كرتون مياه صغير - 3000</option>
-</select>
-<input type="text" id="cArea" placeholder="الحي - مثال: حي الحيط">
-<button class="green" onclick="addOrder()">حفظ الطلب ✅</button>
+<a href="index.html">← العودة للموقع</a>
 </div>
-
-<div class="box">
-<h3>📋 الطلبات</h3>
-<div id="ordersList"><p style="color:#888">لا توجد طلبات بعد</p></div>
-</div>
-
-<div class="box">
-<a href="index.html">← العودة إلى واجهة الموقع</a>
-</div>
-</div>
-</div>
-
 <script>
-let orders = JSON.parse(localStorage.getItem('zouerate_orders') || '[]');
-function login(){
-if(document.getElementById('pass').value === '4097364682'){
-document.getElementById('loginBox').style.display='none';
-document.getElementById('dashboard').style.display='block';
-render();
-}else{alert('كلمة السر غير صحيحة');}
-}
-function addOrder(){
-let name=document.getElementById('cName').value;
-let phone=document.getElementById('cPhone').value;
-let product=document.getElementById('cProduct').value;
-let area=document.getElementById('cArea').value;
-if(!name || !phone){alert('اكتب الاسم والهاتف');return;}
-orders.unshift({name,phone,product,area,date:new Date().toLocaleString('ar')});
-localStorage.setItem('zouerate_orders',JSON.stringify(orders));
-document.getElementById('cName').value='';document.getElementById('cPhone').value='';document.getElementById('cArea').value='';
-render();
-}
-function deleteOrder(i){orders.splice(i,1);localStorage.setItem('zouerate_orders',JSON.stringify(orders));render();}
-function render(){
-document.getElementById('totalOrders').innerText=orders.length;
-document.getElementById('todayOrders').innerText=orders.length;
-let total=0;orders.forEach(o=>{let m=o.product.match(/(\d+)$/);if(m) total+=parseInt(m[1]);});
-document.getElementById('totalMoney').innerText=total;
-let html='';orders.forEach((o,i)=>{
-html+=`<div class="order"><p><b>👤 ${o.name}</b> - 📞 ${o.phone}<br>📦 ${o.product}<br>📍 ${o.area}<br>🕒 ${o.date}</p><div class="actions"><a href="https://wa.me/222${o.phone.replace(/\s/g,'')}" target="_blank"><button class="green">واتساب</button></a><button class="red" onclick="deleteOrder(${i})">حذف</button></div></div>`;
+const SCRIPT_URL='https://script.google.com/macros/s/AKfycbyejtaDBxqBWnwRJJMTvHiOblmUK6QxwJc_BWgkl1cfo44NjblxuRGrBMCcXhTbMS-E/exec';
+async function loadOrders(){
+document.getElementById('orders').innerHTML='جاري التحميل...';
+try{
+let res=await fetch(SCRIPT_URL);
+let orders=await res.json();
+orders=orders.reverse();
+document.getElementById('count').innerText='('+orders.length+')';
+let html=orders.length?'':'<p>لا توجد طلبات بعد.</p>';
+orders.forEach(o=>{
+html+=`<div class="order"><b>👤 ${o.name||''}</b> - ${o.phone||''}<br>📍 الحي: ${o.area||''}<br>🚛 الطلب: ${o.tons||''} × ${o.qty||''}<br>💰 السعر: ${o.total||''} أوقية<br>📍 الموقع: ${o.address||''}<br><small>${o.date||''}</small><br><a target="_blank" href="https://wa.me/222${String(o.phone||'').replace(/\s/g,'')}">مراسلة الزبون واتساب</a></div>`;
 });
-document.getElementById('ordersList').innerHTML=html || '<p style="color:#888">لا توجد طلبات بعد</p>';
+document.getElementById('orders').innerHTML=html;
+}catch(e){document.getElementById('orders').innerHTML='حدث خطأ، اضغط تحديث مرة أخرى.';}
 }
+loadOrders();
 </script>
 </body>
 </html>
