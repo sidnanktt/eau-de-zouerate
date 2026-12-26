@@ -5,27 +5,31 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>إدارة - ماء ازويرات</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Tahoma,sans-serif}
-body{background:#eef4f8;padding:16px}.container{max-width:800px;margin:auto}
-h1{color:#0b3d5e;text-align:center;margin-bottom:16px}
-.card{background:#fff;padding:18px;border-radius:14px;margin-bottom:14px;box-shadow:0 4px 12px rgba(0,0,0,.07)}
-button{background:#0b3d5e;color:#fff;border:none;padding:12px 18px;border-radius:10px;cursor:pointer}
-.order{border:1px solid #eee;border-radius:12px;padding:12px;margin-top:10px;line-height:1.9}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Tahoma,Arial,sans-serif}
+body{background:#e8f3fb;padding:12px}
+.container{max-width:700px;margin:auto}
+.header{background:linear-gradient(135deg,#0b3d5e,#1a7ab5);color:#fff;padding:20px;border-radius:18px;text-align:center;margin-bottom:14px;box-shadow:0 4px 15px rgba(0,0,0,.15)}
+.header h1{font-size:22px}
+.header p{font-size:13px;opacity:.9;margin-top:6px}
+.info{background:#fff;padding:14px;border-radius:14px;margin-bottom:14px;font-size:14px;line-height:1.9;text-align:center;color:#333}
+.btn{width:100%;background:#0b3d5e;color:#fff;border:none;padding:14px;border-radius:12px;font-size:16px;font-weight:bold;cursor:pointer;margin-bottom:14px}
+.order{background:#fff;border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 2px 10px rgba(0,0,0,.07);border-right:5px solid #1a7ab5}
+.order-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.order-top b{font-size:17px;color:#0b3d5e}
+.badge{background:#fff3cd;color:#856404;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold}
+.order p{font-size:14px;line-height:2;color:#444}
+.order small{color:#888}
+.wa{display:inline-block;margin-top:10px;background:#25D366;color:#fff;text-decoration:none;padding:9px 14px;border-radius:10px;font-size:14px;font-weight:bold}
+.back{display:block;text-align:center;margin-top:10px;color:#0b3d5e}
 </style>
 </head>
 <body>
 <div class="container">
-<h1>🔐 إدارة ماء ازويرات</h1>
-<div class="card">
-<p><b>الأحياء:</b> الحي الإداري - الحيط - بكّر - زانكله - ديميز - النيمروات - 600 - كوريا</p>
-<p><b>السعر:</b> 200 أوقية للطن</p>
-</div>
-<div class="card">
-<h3>📦 الطلبات من الشيت القديم <span id="count"></span></h3><br>
-<button onclick="loadOrders()">🔄 تحديث الطلبات</button>
+<div class="header"><h1>🔐 إدارة ماء ازويرات</h1><p>جميع طلبات الزبائن من الشيت القديم</p></div>
+<div class="info"><b>الأحياء:</b> الحي الإداري - الحيط - بكّر - زانكله - ديميز - النيمروات - 600 - كوريا<br><b>السعر:</b> 200 أوقية للطن</div>
+<button class="btn" onclick="loadOrders()">🔄 تحديث الطلبات</button>
 <div id="orders">جاري التحميل...</div>
-</div>
-<a href="index.html">← العودة للموقع</a>
+<a class="back" href="index.html">← العودة للموقع</a>
 </div>
 <script>
 const SCRIPT_URL='https://script.google.com/macros/s/AKfycbzX2zVfmYzzN6UO8o20RX0IGoabeV9V0kJ9vQC-ducb9baO5jP7OHLZ4KKPf5e1xh2y/exec';
@@ -35,13 +39,27 @@ try{
 let res=await fetch(SCRIPT_URL);
 let orders=await res.json();
 orders=orders.reverse();
-document.getElementById('count').innerText='('+orders.length+')';
-let html=orders.length?'':'<p>لا توجد طلبات بعد.</p>';
+let html=orders.length?'':'<p style="text-align:center">لا توجد طلبات.</p>';
 orders.forEach(o=>{
-html+=`<div class="order"><b>👤 ${o.name||''}</b> - ${o.phone||''}<br>📍 الحي: ${o.area||''}<br>🚛 الطلب: ${o.tons||''} × ${o.qty||''}<br>💰 السعر: ${o.total||''} أوقية<br>📍 الموقع: ${o.address||''}<br><small>${o.date||''}</small><br><a target="_blank" href="https://wa.me/222${String(o.phone||'').replace(/\s/g,'')}">مراسلة الزبون واتساب</a></div>`;
+let name=o.name||'بدون اسم';
+let phone=(o.phone||'').toString();
+let area=o.area||'';
+let tons=o.tons||'';
+let qty=o.qty||'';
+let total=o.total||'';
+let status=o.status||'جديد';
+let address=o.address||'';
+let date=o.date||'';
+// إذا كان الشيت القديم يضع الحالة مكان السعر، نصححها
+if(total=='قيد التعيين' || total=='قيد الانتظار'){ total=''; }
+if(address=='قيد الانتظار' || address=='قيد التعيين'){ address=''; }
+let waPhone=phone.replace(/[^0-9]/g,'');
+if(waPhone.startsWith('0')) waPhone='222'+waPhone.slice(1);
+if(waPhone.length==8) waPhone='222'+waPhone;
+html+=`<div class="order"><div class="order-top"><b>👤 ${name} - ${phone}</b><span class="badge">${status}</span></div><p>📍 <b>الحي:</b> ${area}<br>🚛 <b>الطلب:</b> ${tons} ${qty? '× '+qty : ''}<br>💰 <b>السعر:</b> ${total? total+' أوقية' : 'يتم تحديده'}<br>📍 <b>الموقع:</b> ${address||'لم يحدد'}<br><small>🕒 ${date}</small></p><a class="wa" target="_blank" href="https://wa.me/${waPhone}?text=${encodeURIComponent('مرحبا '+name+'، وصلنا طلبك لماء ازويرات، الحي: '+area)}">💬 مراسلة الزبون واتساب</a></div>`;
 });
 document.getElementById('orders').innerHTML=html;
-}catch(e){document.getElementById('orders').innerHTML='حدث خطأ، اضغط تحديث مرة أخرى.';}
+}catch(e){document.getElementById('orders').innerHTML='حدث خطأ، اضغط تحديث مرة أخرى. '+e.message;}
 }
 loadOrders();
 </script>
