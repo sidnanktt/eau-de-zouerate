@@ -3,97 +3,192 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ماء ازويرات | صهاريج المياه</title>
+<title>ماء ازويرات - توصيل الماء للمنازل</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
-body{background:#eef4f8;color:#12263a}
-header{background:#0b3d5e;color:#fff;padding:16px;text-align:center;position:sticky;top:0;z-index:10}
-.hero{background:linear-gradient(135deg,#0b3d5e,#0e7aa8);color:#fff;padding:32px 16px;text-align:center}
-.hero a{display:inline-block;background:#ffb703;color:#111;padding:13px 28px;border-radius:30px;text-decoration:none;font-weight:bold;margin-top:16px}
-.container{max-width:900px;margin:auto;padding:18px 14px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.08)}
-.card .top{background:#0e7aa8;color:#fff;padding:16px;text-align:center}
-.card .top .big{font-size:32px;font-weight:bold}
-.card .body{padding:15px;text-align:center}
-.price{font-size:19px;font-weight:bold;color:#0b3d5e;margin:10px 0}
-.card button{background:#0b3d5e;color:#fff;border:none;padding:11px;width:100%;border-radius:10px;font-size:16px;cursor:pointer}
-.card.custom{grid-column:1/-1;background:#fffbe6;border:2px dashed #ffb703}
-.card.custom .top{background:#ffb703;color:#111}
-form{background:#fff;padding:20px;border-radius:16px;box-shadow:0 4px 14px rgba(0,0,0,.08)}
-label{display:block;margin:12px 0 5px;font-weight:bold}
-input,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;font-size:16px}
-.hint{font-size:13px;color:#666;margin-top:4px}
-.price-box{background:#e6f7ff;border:2px solid #0e7aa8;padding:14px;border-radius:12px;text-align:center;margin-top:14px;font-size:19px;font-weight:bold;color:#0b3d5e}
-.btn{background:#25D366;color:#fff;border:none;padding:15px;width:100%;border-radius:12px;font-size:18px;font-weight:bold;cursor:pointer;margin-top:15px}
-.info{background:#0b3d5e;color:#fff;padding:18px;border-radius:16px;margin-top:18px;line-height:2}
-.info a{color:#ffb703}
-footer{text-align:center;padding:20px;color:#888}
-@media(max-width:600px){.grid{grid-template-columns:1fr}}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Tahoma,Arial,sans-serif}
+body{background:#e8f3fb;padding:12px;padding-bottom:30px}
+.container{max-width:520px;margin:auto}
+.header{background:linear-gradient(135deg,#0b3d5e,#1a7ab5);color:#fff;padding:24px 18px;border-radius:20px;text-align:center;margin-bottom:14px;box-shadow:0 4px 15px rgba(0,0,0,.15)}
+.header .logo{font-size:48px}
+.header h1{font-size:26px;margin:8px 0}
+.header p{font-size:14px;opacity:.95;line-height:1.7}
+.badge{display:inline-block;background:rgba(255,255,255,.25);padding:6px 14px;border-radius:20px;font-size:13px;margin-top:10px}
+.card{background:#fff;padding:20px;border-radius:18px;box-shadow:0 2px 12px rgba(0,0,0,.08);margin-bottom:14px}
+.card h3{color:#0b3d5e;margin-bottom:14px;font-size:18px;text-align:center}
+label{display:block;font-weight:bold;font-size:14px;margin:12px 0 6px;color:#333}
+input,select{width:100%;padding:13px;border:1px solid #ddd;border-radius:11px;font-size:15px;background:#f9f9f9}
+input:focus,select:focus{outline:none;border-color:#1a7ab5;background:#fff}
+.areas{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.area{border:1px solid #ddd;padding:9px 13px;border-radius:20px;font-size:13px;cursor:pointer;background:#f9f9f9}
+.area.active{background:#0b3d5e;color:#fff;border-color:#0b3d5e}
+.tons{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:8px}
+.ton{border:1px solid #ddd;padding:13px 5px;border-radius:12px;text-align:center;cursor:pointer;background:#f9f9f9;font-size:14px;font-weight:bold}
+.ton.active{background:#1a7ab5;color:#fff;border-color:#1a7ab5}
+.qty-box{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:8px}
+.qty-btn{width:48px;height:48px;border:none;background:#0b3d5e;color:#fff;font-size:24px;border-radius:50%;cursor:pointer}
+.qty-num{font-size:24px;font-weight:bold;min-width:40px;text-align:center}
+.total-box{background:#e8f5e9;padding:14px;border-radius:12px;text-align:center;margin-top:16px;font-size:18px;color:#155724;font-weight:bold}
+.submit{width:100%;background:linear-gradient(135deg,#0b3d5e,#1a7ab5);color:#fff;border:none;padding:16px;border-radius:13px;font-size:18px;font-weight:bold;cursor:pointer;margin-top:16px}
+.submit:disabled{opacity:.6}
+.track{background:#fff;padding:20px;border-radius:18px;box-shadow:0 2px 12px rgba(0,0,0,.08);margin-bottom:14px;text-align:center}
+.track h3{color:#0b3d5e;margin-bottom:6px}
+.track p{font-size:13px;color:#666;margin-bottom:12px}
+.track-btn{width:100%;background:#ff9800;color:#fff;border:none;padding:13px;border-radius:11px;font-weight:bold;cursor:pointer;font-size:16px;margin-top:10px}
+.info{background:#fff;padding:16px;border-radius:16px;text-align:center;font-size:13px;line-height:2;color:#555}
+.wa-fixed{display:block;text-align:center;background:#25D366;color:#fff;text-decoration:none;padding:14px;border-radius:13px;font-weight:bold;margin-top:14px;font-size:16px}
+.footer{text-align:center;font-size:12px;color:#888;margin-top:14px}
+.success{background:#d4edda;color:#155724;padding:14px;border-radius:12px;text-align:center;margin-top:12px;display:none;line-height:1.8}
 </style>
 </head>
 <body>
-<header><h1>🚛 ماء ازويرات</h1><p>توصيل المياه بالصهاريج - ازويرات</p></header>
-<div class="hero">
-<h2>صهريج مياه يصلك أينما كنت في ازويرات</h2>
-<p>السعر: <b>200 أوقية جديدة للطن الواحد</b><br>اطلب الكمية التي تحتاجها فقط<br>خدمة 24 ساعة</p>
-<a href="#order">اطلب الآن 🚛</a>
-</div>
 <div class="container">
-<h3>أحجام الصهاريج</h3><br>
-<div class="grid">
-<div class="card"><div class="top"><div class="big">5 طن</div></div><div class="body"><div class="price">1000 أوقية</div><button onclick="selectP(5)">اطلب 5 طن</button></div></div>
-<div class="card"><div class="top"><div class="big">10 طن</div></div><div class="body"><div class="price">2000 أوقية</div><button onclick="selectP(10)">اطلب 10 طن</button></div></div>
-<div class="card"><div class="top"><div class="big">20 طن</div></div><div class="body"><div class="price">4000 أوقية</div><button onclick="selectP(20)">اطلب 20 طن</button></div></div>
-<div class="card custom"><div class="top"><div class="big">✏️ سعة مخصصة</div></div><div class="body"><p>اكتب أي سعة: 3، 7، 12 طن...</p><br><button onclick="selectCustom()">اطلب سعة مخصصة</button></div></div>
+
+<div class="header">
+<div class="logo">💧</div>
+<h1>ماء ازويرات</h1>
+<p>توصيل الماء الصالح للشرب لجميع أحياء ازويرات<br>سريع - نظيف - مضمون</p>
+<div class="badge">💰 السعر: 200 أوقية للطن</div>
 </div>
-<br><h3 id="order">نموذج طلب صهريج</h3><br>
-<form onsubmit="sendOrder(event)">
-<label>الاسم الكامل</label>
-<input type="text" id="name" placeholder="مثال: أحمد ولد محمد" required>
-<label>رقم الهاتف</label>
-<input type="tel" id="phone" placeholder="مثال: 36 23 25 25" required>
-<label>📍 الحي - اكتب أو اختر من القائمة</label>
-<input type="text" id="area" list="areasList" placeholder="اكتب اسم الحي... مثال: الحيط" required>
-<datalist id="areasList">
-<option value="الحي الإداري"></option><option value="الحيط"></option><option value="بكّر"></option><option value="زانكله"></option><option value="ديميز"></option><option value="النيمروات"></option><option value="600"></option><option value="كوريا"></option><option value="خارج ازويرات"></option>
-</datalist>
-<p class="hint">اضغط على السهم لعرض الأحياء، أو اكتب حيًا جديدًا بنفسك.</p>
-<label>🚛 السعة بالطن - اكتب أو اختر من القائمة</label>
-<input type="number" id="tons" list="tonsList" min="1" value="5" oninput="calcPrice()" required>
-<datalist id="tonsList">
-<option value="3"></option><option value="5"></option><option value="7"></option><option value="10"></option><option value="12"></option><option value="15"></option><option value="20"></option><option value="30"></option>
-</datalist>
-<p class="hint">أو اكتب أي رقم تريده مثل: 4 أو 8 أو 11</p>
-<label>عدد المرات</label>
-<input type="number" id="qty" value="1" min="1" oninput="calcPrice()">
-<div class="price-box" id="priceBox"></div>
-<label>موقع التوصيل بالتفصيل</label>
-<textarea id="address" rows="2" placeholder="رقم المنزل، الشارع، قرب المسجد..."></textarea>
-<button type="submit" class="btn" id="sendBtn">إرسال الطلب ✅</button>
+
+<div class="card">
+<h3>📝 اطلب الماء الآن</h3>
+<form id="orderForm">
+<label>👤 الاسم الكامل</label>
+<input id="name" type="text" placeholder="مثال: سيدن موسى" required>
+
+<label>📱 رقم الهاتف</label>
+<input id="phone" type="tel" placeholder="مثال: 12345678" required>
+
+<label>📍 الحي</label>
+<div class="areas" id="areas">
+<div class="area" onclick="selectArea(this,'الحي الإداري')">الحي الإداري</div>
+<div class="area" onclick="selectArea(this,'الحيط')">الحيط</div>
+<div class="area" onclick="selectArea(this,'بكّر')">بكّر</div>
+<div class="area" onclick="selectArea(this,'زانكله')">زانكله</div>
+<div class="area" onclick="selectArea(this,'ديميز')">ديميز</div>
+<div class="area" onclick="selectArea(this,'النيمروات')">النيمروات</div>
+<div class="area" onclick="selectArea(this,'600')">600</div>
+<div class="area" onclick="selectArea(this,'كوريا')">كوريا</div>
+</div>
+<input type="hidden" id="area" required>
+
+<label>🚛 سعة الخزان (بالطن)</label>
+<div class="tons" id="tons">
+<div class="ton" onclick="selectTon(this,3)">3 طن</div>
+<div class="ton" onclick="selectTon(this,5)">5 طن</div>
+<div class="ton" onclick="selectTon(this,8)">8 طن</div>
+<div class="ton" onclick="selectTon(this,10)">10 طن</div>
+<div class="ton" onclick="selectTon(this,12)">12 طن</div>
+<div class="ton" onclick="selectTon(this,15)">15 طن</div>
+</div>
+<input type="hidden" id="tonsVal">
+
+<label>🔢 عدد المرات / عدد الخزانات</label>
+<div class="qty-box">
+<button type="button" class="qty-btn" onclick="changeQty(-1)">-</button>
+<div class="qty-num" id="qtyNum">1</div>
+<button type="button" class="qty-btn" onclick="changeQty(1)">+</button>
+</div>
+
+<label>📍 الموقع بالتفصيل / رقم المنزل / قرب ماذا؟</label>
+<input id="address" type="text" placeholder="مثال: قرب المسجد، المنزل رقم 12" required>
+
+<div class="total-box" id="totalBox">المجموع: 0 أوقية</div>
+
+<button type="submit" class="submit" id="submitBtn">✅ تأكيد الطلب</button>
+<div class="success" id="successMsg">✅ تم استلام طلبك بنجاح!<br>سنتصل بك قريبًا لتأكيد التوصيل.<br>يمكنك تتبع طلبك بالأسفل برقم هاتفك.</div>
 </form>
-<div class="info"><b>📞 تواصل معنا:</b><br>الهاتف / واتساب: 36 23 25 25<br>السعر: 200 أوقية للطن<br><a href="admin.html">دخول لوحة الإدارة 🔐</a></div>
 </div>
-<footer>© 2026 ماء ازويرات</footer>
+
+<div class="track">
+<h3>📦 تتبع طلبك</h3>
+<p>أدخل رقم هاتفك لتعرف حالة طلبك</p>
+<input id="trackPhone" type="tel" placeholder="مثال: 12345678">
+<button class="track-btn" onclick="trackOrder()">🔍 تتبع الطلب</button>
+<div id="trackResult" style="margin-top:12px;font-size:14px;line-height:2"></div>
+</div>
+
+<div class="info">
+<b>⏰ أوقات العمل:</b> 7 صباحًا - 10 مساءً<br>
+<b>🚛 التوصيل:</b> لجميع أحياء ازويرات<br>
+<b>💧 جودة الماء:</b> ماء صالح للشرب، نظيف ومضمون<br>
+<b>💰 الدفع:</b> عند الاستلام - كاش أو بنكيلي
+</div>
+
+<a class="wa-fixed" href="https://wa.me/22200000000?text=مرحبا، أريد طلب ماء" target="_blank">💬 اطلب عبر واتساب</a>
+
+<div class="footer">© 2026 ماء ازويرات - جميع الحقوق محفوظة</div>
+
+</div>
+
 <script>
 const SCRIPT_URL='https://script.google.com/macros/s/AKfycbzX2zVfmYzzN6UO8o20RX0IGoabeV9V0kJ9vQC-ducb9baO5jP7OHLZ4KKPf5e1xh2y/exec';
-const WHATSAPP='22236232525';
+let selectedArea='';
+let selectedTons=0;
+let qty=1;
 const PRICE_PER_TON=200;
-function selectP(t){document.getElementById('tons').value=t;calcPrice();document.getElementById('order').scrollIntoView({behavior:'smooth'});}
-function selectCustom(){document.getElementById('order').scrollIntoView({behavior:'smooth'});document.getElementById('tons').focus();document.getElementById('tons').select();}
-function getTons(){return parseFloat(document.getElementById('tons').value)||0;}
-function calcPrice(){let tons=getTons(),qty=parseInt(document.getElementById('qty').value)||1,total=tons*PRICE_PER_TON*qty;document.getElementById('priceBox').innerText=total>0?`💰 السعر الإجمالي: ${total} أوقية جديدة (${tons} طن × ${qty})`:'💰 اكتب السعة لعرض السعر';return total;}
-async function sendOrder(e){
-e.preventDefault();
-let btn=document.getElementById('sendBtn');btn.disabled=true;btn.innerText='جاري الإرسال...';
-let name=document.getElementById('name').value,phone=document.getElementById('phone').value,area=document.getElementById('area').value,tons=getTons(),qty=parseInt(document.getElementById('qty').value)||1,address=document.getElementById('address').value,total=calcPrice();
-try{await fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,phone,area,tons,qty,total,address})});}catch(err){}
-alert('تم إرسال طلبك بنجاح ✅ سيظهر في الإدارة وسيتم التواصل معك');
-let msg=`طلب صهريج جديد - ماء ازويرات:%0A%0Aالاسم: ${name}%0Aالهاتف: ${phone}%0Aالحي: ${area}%0Aالطلب: ${tons} طن%0Aالعدد: ${qty}%0Aالسعر: ${total} أوقية%0Aالموقع: ${address}`;
-window.open(`https://wa.me/${WHATSAPP}?text=${msg}`,'_blank');
-btn.disabled=false;btn.innerText='إرسال الطلب ✅';
+
+function selectArea(el,area){
+document.querySelectorAll('.area').forEach(a=>a.classList.remove('active'));
+el.classList.add('active');
+selectedArea=area;
+document.getElementById('area').value=area;
 }
-calcPrice();
+function selectTon(el,tons){
+document.querySelectorAll('.ton').forEach(t=>t.classList.remove('active'));
+el.classList.add('active');
+selectedTons=tons;
+document.getElementById('tonsVal').value=tons;
+updateTotal();
+}
+function changeQty(d){
+qty=Math.max(1,qty+d);
+document.getElementById('qtyNum').innerText=qty;
+updateTotal();
+}
+function updateTotal(){
+let total=selectedTons*qty*PRICE_PER_TON;
+document.getElementById('totalBox').innerText='المجموع: '+total+' أوقية';
+return total;
+}
+
+document.getElementById('orderForm').addEventListener('submit', async function(e){
+e.preventDefault();
+if(!selectedArea){alert('اختر الحي من فضلك');return;}
+if(!selectedTons){alert('اختر سعة الخزان من فضلك');return;}
+let name=document.getElementById('name').value.trim();
+let phone=document.getElementById('phone').value.trim();
+let address=document.getElementById('address').value.trim();
+let total=updateTotal();
+let btn=document.getElementById('submitBtn');
+btn.disabled=true; btn.innerText='جاري الإرسال...';
+try{
+await fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({name:name,phone:phone,area:selectedArea,tons:selectedTons,qty:qty,total:total,address:address})});
+document.getElementById('successMsg').style.display='block';
+document.getElementById('trackPhone').value=phone;
+document.getElementById('orderForm').reset();
+document.querySelectorAll('.area').forEach(a=>a.classList.remove('active'));
+document.querySelectorAll('.ton').forEach(t=>t.classList.remove('active'));
+selectedArea=''; selectedTons=0; qty=1; document.getElementById('qtyNum').innerText='1'; updateTotal();
+window.scrollTo({top:0,behavior:'smooth'});
+}catch(err){alert('حدث خطأ، حاول مرة أخرى');}
+btn.disabled=false; btn.innerText='✅ تأكيد الطلب';
+});
+
+async function trackOrder(){
+let phone=document.getElementById('trackPhone').value.trim();
+if(!phone){alert('أدخل رقم هاتفك');return;}
+document.getElementById('trackResult').innerHTML='جاري البحث...';
+try{
+let res=await fetch(SCRIPT_URL);
+let orders=await res.json();
+let found=orders.filter(o=>(o.phone||'').toString().includes(phone));
+if(!found.length){document.getElementById('trackResult').innerHTML='❌ لا يوجد طلب بهذا الرقم';return;}
+let o=found[found.length-1];
+let emoji=o.status && o.status.includes('الإرسال') ? '🚛' : o.status && o.status.includes('تم') ? '✅' : '🕒';
+document.getElementById('trackResult').innerHTML=`${emoji} <b>${o.name}</b><br>الحي: ${o.area}<br>الطلب: ${o.tons} × ${o.qty}<br><b style="color:#0b3d5e;font-size:17px">الحالة: ${o.status}</b>`;
+}catch(e){document.getElementById('trackResult').innerHTML='حدث خطأ، حاول مرة أخرى.';}
+}
 </script>
 </body>
 </html>
